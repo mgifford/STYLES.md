@@ -77,7 +77,7 @@ Because this is docs-first:
 - Bootstrap: no local install step is required for basic edits.
 - Build: GitHub Actions builds the Jekyll site for accessibility checks.
 - Test: CI includes link checking, plain-language checks, and accessibility scans.
-- Lint: CI uses `write-good` and a banned-term pass for language quality.
+- Lint: CI lists `write-good` suggestions as advice and fails on discouraged terms outside "Avoid" tables.
 - Run: no app runtime entrypoint exists outside static site preview.
 
 ## Pre-Check-In Checks Agents Should Replicate

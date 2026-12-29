@@ -359,7 +359,7 @@ These rules describe how this style guide itself is maintained and updated.
 - [Brad Frost: Style Guides](https://bradfrost.com/blog/post/style-guides/)
 - [Nielsen Norman Group: Design Systems vs. Style Guides](https://www.nngroup.com/articles/design-systems-vs-style-guides/)
 - [Nielsen Norman Group: Ten Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
-- [Purdue OWL — Avoiding Plagiarism](https://owl.purdue.edu/owl/avoiding_plagiarism/guide_overview.html)
+- [Purdue OWL — Avoiding Plagiarism](https://owl.purdue.edu/owl/avoiding_plagiarism/)
 - [Brand pack templates](./templates/brand-packs/README.md)
 - [ACCESSIBILITY.md](./ACCESSIBILITY.md)
 - [SUSTAINABILITY.md](./SUSTAINABILITY.md)

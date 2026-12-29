@@ -110,6 +110,6 @@ Performance budget: **< 30 KB total initial page weight** (HTML + CSS). Zero ext
 - [ACCESSIBILITY.md](../../ACCESSIBILITY.md)
 - [SUSTAINABILITY.md](../../SUSTAINABILITY.md)
 - [Sustainable Web Design — sustainablewebdesign.org](https://sustainablewebdesign.org/)
-- [Web Sustainability Guidelines — W3C WSG](https://www.w3.org/TR/sustyweb/)
+- [Web Sustainability Guidelines — W3C WSG](https://www.w3.org/TR/web-sustainability-guidelines/)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- [WHO Plain Language Toolkit](https://www.who.int/about/communications/plain-language)
+- [WHO — Use plain language](https://www.who.int/about/communications/understandable/plain-language)
