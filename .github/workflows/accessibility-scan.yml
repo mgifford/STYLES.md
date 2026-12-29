@@ -36,16 +36,17 @@ jobs:
         uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
         with:
           site-dir: _site
-          max-pages: 11
+          max-pages: 12
           pages: |
             /
             /STYLES.html
             /ACCESSIBILITY.html
             /SUSTAINABILITY.html
             /AGENTS.html
-            /examples/README.html
+            /examples/
             /examples/formal-gov/STYLES.html
-            /templates/README.html
+            /examples/navigation-menus/
+            /templates/
             /templates/formal-gov.html
             /templates/brand-pack/
             /templates/brand-packs/

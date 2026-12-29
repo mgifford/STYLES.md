@@ -6,7 +6,8 @@ github_url: "https://github.com/mgifford/STYLES.md"
 markdown: kramdown
 kramdown:
   input: GFM
-plugins: []
+plugins:
+  - jekyll-redirect-from
 defaults:
   - scope:
       path: ""
