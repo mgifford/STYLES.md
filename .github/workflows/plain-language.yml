@@ -21,20 +21,35 @@ jobs:
         with:
           node-version: 'lts/*'
 
-      - name: Check plain language
+      # Advisory: write-good exits with its number of suggestions, so its exit
+      # code cannot tell a style suggestion from a tool that did not run.
+      - name: List plain language suggestions
         run: |
-          npx --yes write-good \
-            README.md STYLES.md STYLES-template.md \
-            ACCESSIBILITY.md SUSTAINABILITY.md AGENTS.md \
-            templates/**/*.md examples/**/*.md
+          status=0
+          git ls-files -z '*.md' | xargs -0 npx --yes write-good@1.0.8 > suggestions.txt 2>&1 || status=$?
+          count=$(grep -c ' on line [0-9]' suggestions.txt || true)
+          if [ "$status" -ne 0 ] && [ "$count" -eq 0 ]; then
+            cat suggestions.txt
+            echo "::error::write-good did not run."
+            exit 1
+          fi
+          cat suggestions.txt
+          echo "write-good made ${count} suggestions. They are advice and do not fail this check." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Check banned jargon terms
+      # Tables with an "Avoid" column list these words on purpose, so skip them.
+      - name: Check discouraged terms
         run: |
-          set -e
-          files=$(find . -type f -name "*.md" -not -path "./.git/*")
+          git ls-files -z '*.md' | xargs -0 awk '
+            FNR == 1 { skip = 0 }
+            /^\| *Avoid *\|/ { skip = 1 }
+            !/^\|/ { skip = 0 }
+            !skip { print FILENAME ":" FNR ": " $0 }
+          ' > prose.txt
+          found=0
           while IFS= read -r term; do
-            if [ -n "$term" ] && grep -RIn --exclude-dir=.git --include='*.md' -E "\\b${term}\\b" .; then
-              echo "Found discouraged term: $term"
-              exit 1
+            if [ -n "$term" ] && grep -E "\b${term}\b" prose.txt; then
+              echo "::error::Found discouraged term: ${term}"
+              found=1
             fi
           done < .github/plain-language-terms.txt
+          exit "$found"

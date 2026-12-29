@@ -75,6 +75,12 @@ The pull request check uses axe-core with WCAG 2.2 A and AA rules, in light and 
 - It does not fail on problems already on the live site, or on results that axe could not decide. The job summary lists both.
 - A pass does not show WCAG conformance. Check keyboard use, focus, and assistive technology by hand.
 
+Where to find the check:
+- **Settings:** `.github/workflows/accessibility-scan.yml` lists the pages it tests.
+- **Code:** a [shared action in tune-my-repos](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check), used at a fixed commit.
+- **Results:** open a pull request, go to its **Checks** tab, select **Site check**, and read the job summary.
+- **Other repositories:** the [tune-my-repos accessibility page](https://github.com/mgifford/tune-my-repos/blob/main/ACCESSIBILITY.md) lists those that use the same check.
+
 ## 7. Known Limitations
 Current limitations:
 - Automated checks cover only part of WCAG, and only the pages listed in the workflow.
