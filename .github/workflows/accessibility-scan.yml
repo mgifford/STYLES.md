@@ -2,46 +2,50 @@ name: Accessibility Scan
 
 on:
   pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: accessibility-scan-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  pa11y:
+  site-check:
+    name: Site check
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build site with Jekyll
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      # Blocks on new axe failures for WCAG 2.2 A and AA rules (light and dark mode),
+      # JavaScript errors, missing files and broken internal links. Problems already
+      # on the live site do not block. The job summary lists results that need a person.
+      # A pass does not show WCAG conformance.
+      - name: Check the site
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
         with:
-          node-version: 20
-
-      - name: Serve built site
-        run: |
-          python3 -m http.server 4000 --directory _site > /tmp/http.log 2>&1 &
-          echo $! > /tmp/http.pid
-          sleep 2
-
-      - name: Run pa11y-ci
-        run: npx --yes pa11y-ci --config .github/pa11yci.json
-
-      - name: Stop server
-        if: always()
-        run: |
-          if [ -f /tmp/http.pid ]; then
-            kill $(cat /tmp/http.pid) || true
-          fi
+          site-dir: _site
+          max-pages: 11
+          pages: |
+            /
+            /STYLES.html
+            /ACCESSIBILITY.html
+            /SUSTAINABILITY.html
+            /AGENTS.html
+            /examples/README.html
+            /examples/formal-gov/STYLES.html
+            /templates/README.html
+            /templates/formal-gov.html
+            /templates/brand-pack/
+            /templates/brand-packs/
