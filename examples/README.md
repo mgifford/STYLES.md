@@ -1,5 +1,7 @@
 ---
 title: Examples
+permalink: /examples/
+redirect_from: /examples/README.html
 ---
 
 # Examples

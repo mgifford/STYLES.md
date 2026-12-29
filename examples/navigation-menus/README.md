@@ -1,5 +1,6 @@
 ---
 title: Accessible, responsive navigation menus
+permalink: /examples/navigation-menus/
 ---
 
 # Accessible, responsive navigation menus
@@ -323,38 +324,38 @@ Before shipping a navigation component, verify all of the following.
 
 **Keyboard**
 
-- [ ] All links and buttons are reachable by `Tab` in visual order.
-- [ ] `Enter` and `Space` activate buttons.
-- [ ] `Escape` closes open sub-menus and returns focus to the trigger.
-- [ ] No keyboard trap exists.
-- [ ] Focus is visible at every step.
+- All links and buttons are reachable by `Tab` in visual order.
+- `Enter` and `Space` activate buttons.
+- `Escape` closes open sub-menus and returns focus to the trigger.
+- No keyboard trap exists.
+- Focus is visible at every step.
 
 **Screen reader** (test with NVDA + Firefox and VoiceOver + Safari at minimum)
 
-- [ ] `<nav>` landmarks are announced with their label.
-- [ ] The number of items in each `<ul>` is announced.
-- [ ] `aria-current="page"` is announced on the active link.
-- [ ] Toggle button state ("expanded/collapsed") is announced.
-- [ ] Sub-menu items are reachable after opening.
+- `<nav>` landmarks are announced with their label.
+- The number of items in each `<ul>` is announced.
+- `aria-current="page"` is announced on the active link.
+- Toggle button state ("expanded/collapsed") is announced.
+- Sub-menu items are reachable after opening.
 
 **Mouse and touch**
 
-- [ ] Touch targets are at least 44×44 px.
-- [ ] Hover flyouts also open on click.
-- [ ] Open menus close when clicking or tapping outside.
+- Touch targets are at least 44×44 px.
+- Hover flyouts also open on click.
+- Open menus close when clicking or tapping outside.
 
 **Responsive**
 
-- [ ] Navigation remains usable from 320 px to 1280 px wide.
-- [ ] Hamburger toggle is visible and labeled on small screens.
-- [ ] No horizontal scroll is introduced by the navigation.
+- Navigation remains usable from 320 px to 1280 px wide.
+- Hamburger toggle is visible and labeled on small screens.
+- No horizontal scroll is introduced by the navigation.
 
 **Color and motion**
 
-- [ ] Navigation text meets 4.5:1 contrast.
-- [ ] Focus indicators meet 3:1 contrast.
-- [ ] Current-page indicator does not rely on color alone.
-- [ ] Animations respect `prefers-reduced-motion`.
+- Navigation text meets 4.5:1 contrast.
+- Focus indicators meet 3:1 contrast.
+- Current-page indicator does not rely on color alone.
+- Animations respect `prefers-reduced-motion`.
 
 ---
 

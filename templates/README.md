@@ -1,5 +1,7 @@
 ---
 title: Templates
+permalink: /templates/
+redirect_from: /templates/README.html
 ---
 
 # Templates
