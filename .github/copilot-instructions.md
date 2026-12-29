@@ -31,7 +31,6 @@ Current CI/pipeline config checked in:
 - `.github/workflows/plain-language.yml`
 - `.github/workflows/accessibility-scan.yml`
 - `.github/lychee.toml`
-- `.github/pa11yci.json`
 
 ## Command Reality (Validated)
 The following were executed in this repository:

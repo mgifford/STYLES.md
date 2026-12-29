@@ -64,18 +64,20 @@ Severity model for this repository:
 - Low: Minor wording, formatting, or reference improvements.
 
 ## 6. Validation Approach
-Current repository state is documentation-only with no dedicated accessibility CI pipeline.
-
 Validated checks currently available:
+- `.github/workflows/accessibility-scan.yml` builds the site and checks its main pages on every pull request.
 - Manual review of Markdown structure and links.
 - Repository consistency checks across README, STYLE, AGENTS, and ACCESSIBILITY files.
 - Git diff inspection before merge.
 
-If automation is added later, document it here with exact commands and pass/fail criteria.
+The pull request check uses axe-core with WCAG 2.2 A and AA rules, in light and dark mode.
+- It fails on new axe violations, JavaScript errors, missing files, and broken internal links.
+- It does not fail on problems already on the live site, or on results that axe could not decide. The job summary lists both.
+- A pass does not show WCAG conformance. Check keyboard use, focus, and assistive technology by hand.
 
 ## 7. Known Limitations
 Current limitations:
-- No automated accessibility test suite is configured.
+- Automated checks cover only part of WCAG, and only the pages listed in the workflow.
 - No formal browser/assistive technology support matrix is maintained in this repository.
 - Guidance quality depends on contributor review and iterative updates.
 
@@ -84,7 +86,7 @@ This file is living documentation and should evolve with project maturity.
 
 Planned improvement path:
 - Add measurable accessibility metrics when baseline data exists.
-- Add CI checks once tooling is selected.
+- Review the undecided results that the pull request check lists.
 - Add a project-specific assistive technology test matrix when the repository includes executable UI artifacts.
 
-Last updated: 2026-03-18
+Last updated: 2026-12-29
